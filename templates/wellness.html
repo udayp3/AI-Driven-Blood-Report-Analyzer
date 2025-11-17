@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Personalized Wellness Guidance</title>
+  <style>
+    body { font-family: Arial,sans-serif; background:#f7f9fc; margin:0; padding:40px;}
+    .container { background:#fff; border-radius:13px; box-shadow:0 4px 14px rgba(0,0,0,0.11); max-width:540px; margin:34px auto; padding:34px;}
+    h2 { color:#b30000; text-align:center;}
+    ul { font-size:1.13em; margin-top:18px;}
+    li { margin-bottom:8px;}
+    .btn { display:block; margin:30px auto 0; padding:11px 26px; background:#b30000; color:#fff; border-radius:8px; font-weight:bold; text-decoration:none;}
+    .btn:hover { background:#800000;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Personalized Wellness Guidance</h2>
+    <ul>
+      {% for msg in wellness %}
+        <li>{{ msg }}</li>
+      {% endfor %}
+    </ul>
+    <a href="/result" class="btn">Back to Analysis</a>
+  </div>
+</body>
+</html>

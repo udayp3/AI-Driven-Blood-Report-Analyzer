@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nutrition Recommendations</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f7f9fc;
+      padding: 40px;
+      margin: 0;
+      color: #222;
+    }
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 13px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+      padding: 34px 36px 40px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    h2 {
+      color: #b30000;
+      text-align: center;
+      margin-top: 0;
+    }
+    ul {
+      font-size: 1.13em;
+      margin-top: 20px;
+      list-style: disc inside;
+      padding: 0;
+    }
+    li {
+      margin-bottom: 11px;
+      line-height: 1.5em;
+    }
+    .btn {
+      display: block;
+      margin: 32px auto 0 auto;
+      padding: 12px 28px;
+      background: #b30000;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1em;
+      box-shadow: 0 2px 7px rgba(0,0,0,0.06);
+      transition: background 0.2s;
+      cursor: pointer;
+      text-align: center;
+      width: fit-content;
+    }
+    .btn:hover {
+      background: #800000;
+    }
+    @media (max-width: 600px) {
+      .container { padding: 14px; }
+      .btn { width: 98%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Nutrition Recommendations</h2>
+    <ul>
+      {% for rec in nutrition %}
+        <li>{{ rec }}</li>
+      {% endfor %}
+    </ul>
+    <a href="/result" class="btn">Back to Analysis</a>
+  </div>
+</body>
+</html>

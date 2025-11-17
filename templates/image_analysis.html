@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Image-Based Blood Cell Analysis</title>
+  <style>
+    body { font-family: Arial,sans-serif; background:#f7f9fc; margin:0; padding:40px;}
+    .container { background:#fff; border-radius:13px; box-shadow:0 4px 14px rgba(0,0,0,0.11); max-width:640px; margin:34px auto; padding:34px;}
+    h2 { color:#b30000; text-align:center;}
+    .img-box { text-align:center; margin:19px 0;}
+    img.blood-img { max-width:410px; border-radius:10px; border:1px solid #ccc; }
+    .analysis { font-size:1.18em; background:#f9fafc; padding:17px; border-radius:7px; margin-bottom:18px;}
+    .btn { display:block; margin:20px auto 0; padding:11px 26px; background:#b30000; color:#fff; border-radius:8px; font-weight:bold; text-decoration:none;}
+    .btn:hover { background:#800000;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Blood Cell Image Analysis</h2>
+    <div class="img-box">
+      <img src="{{ img_url }}" alt="Blood Cell Image" class="blood-img">
+    </div>
+    <div class="analysis">
+      {{ result }}
+    </div>
+    <a href="/result" class="btn">Back to Analysis</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Health Chatbot Assistant</title>
+  <style>
+    body { font-family: Arial,sans-serif; background:#f7f9fc; margin:0; padding:40px;}
+    .container { background:#fff; border-radius:13px; box-shadow:0 4px 14px rgba(0,0,0,0.11); max-width:540px; margin:34px auto; padding:34px;}
+    h2 { color:#b30000; text-align:center;}
+    form { display:flex; flex-direction:column; gap:18px;}
+    input[type="text"] { padding:10px; border-radius:7px; border:1px solid #ccc; }
+    .chatbox { background:#f9fafc; padding:17px; border-radius:7px; font-size:1.12em; margin-top:12px;}
+    .btn { margin-top:10px; padding:11px 26px; background:#b30000; color:#fff; border-radius:8px; font-weight:bold; text-decoration:none; border:none;}
+    .btn:hover { background:#800000;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Health Chatbot Assistant</h2>
+    <form method="post" action="/chatbot">
+      <input type="text" name="prompt" placeholder="Ask a health question..." required>
+      <button type="submit" class="btn">Send</button>
+    </form>
+    {% if reply %}
+      <div class="chatbox">{{ reply }}</div>
+    {% endif %}
+    <a href="/result" class="btn">Back to Analysis</a>
+  </div>
+</body>
+</html>

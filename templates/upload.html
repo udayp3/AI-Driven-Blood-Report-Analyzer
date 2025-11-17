@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Upload Blood Test Report</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f7f9fc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .upload-box {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 30px 40px;
+      text-align: center;
+      width: 400px;
+    }
+    h2 {
+      color: #b30000;
+      margin-bottom: 20px;
+    }
+    input[type="file"], input[type="text"] {
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: #b30000;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+    button:hover {
+      background-color: #800000;
+    }
+  </style>
+</head>
+<body>
+  <div class="upload-box">
+    <h2>🩸 Upload Blood Test Report</h2>
+    <form id="uploadForm" action="/analyze" method="post" enctype="multipart/form-data">
+      <label for="file">Choose PDF File:</label><br>
+      <input type="file" id="file" name="file" accept=".pdf" required><br>
+      <label for="query">Your Query (optional):</label><br>
+      <input type="text" id="query" name="query" placeholder="Summarise my Blood Test Report"><br>
+      <button type="submit">Analyze Report</button>
+    </form>
+  </div>
+</body>
+</html>

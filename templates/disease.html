@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Disease Prediction</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f7f9fc; padding:40px; margin:0; }
+    .container { background: #fff; border-radius:13px; max-width:550px; box-shadow:0 4px 14px rgba(0,0,0,0.11); margin:30px auto; padding:30px; }
+    h2 { color: #b30000; text-align:center; }
+    ul { font-size:1.15em; margin-top:18px; }
+    li { margin-bottom:11px; }
+    .btn { display:block; margin:28px auto 0; padding:11px 26px; background:#b30000; color:#fff; border-radius:8px; font-weight:bold; text-decoration:none; }
+    .btn:hover { background:#800000; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Disease Prediction</h2>
+   <ul>
+  {% for disease, score in disease_scores %}
+    <li>{{ disease }}: {{ score }}</li>
+  {% endfor %}
+</ul>
+
+
+    <a href="/result" class="btn">Back to Analysis</a>
+  </div>
+</body>
+</html>

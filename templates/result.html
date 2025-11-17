@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blood Report Results</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #f7f9fc;
+      margin: 0;
+      padding: 40px;
+      color: #222;
+    }
+    .container {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.11);
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 30px 36px 40px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    h1 {
+      color: #b30000;
+      text-align: center;
+      margin-bottom: 18px;
+      font-size: 2rem;
+    }
+    .info-row {
+      display: flex;
+      gap: 35px;
+      justify-content: center;
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+    .info-row strong {
+      color: #333;
+    }
+    h3 {
+      color: #b30000;
+      margin: 22px 0 10px 0;
+    }
+    pre {
+      background: #f0f0f0;
+      padding: 20px;
+      border-radius: 9px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 1.08em;
+      color: #303030;
+      min-height: 120px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .error {
+      color: #e11919;
+      font-weight: bold;
+      border: 1px solid #e11919;
+      background: #ffeeee;
+      padding: 16px;
+      border-radius: 9px;
+      text-align: center;
+      margin: 16px 0 36px 0;
+      font-size: 1.07em;
+    }
+    .nav-btns {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+      margin: 18px 0 0 0;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 28px;
+      background: #b30000;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.08em;
+      box-shadow: 0 2px 7px rgba(0,0,0,0.05);
+      transition: background 0.2s;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn:hover {
+      background: #800000;
+    }
+    @media (max-width: 600px) {
+      .container { padding: 16px; }
+      .info-row { flex-direction: column; gap: 5px; align-items: flex-start; }
+      .btn, .nav-btns { width: 98%; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🩸 Blood Report Analysis</h1>
+    <div class="info-row">
+      <div><strong>File:</strong> {{ file_name }}</div>
+      <div><strong>Query:</strong> {{ query }}</div>
+    </div>
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% else %}
+      <h3>Analysis Summary:</h3>
+      <pre>{{ analysis }}</pre>
+      <div class="nav-btns">
+        <a href="/result" class="btn">Back to Analysis</a>
+        <a href="/nutrition" class="btn">Nutrition</a>
+        <a href="/exercise" class="btn">Exercise</a>
+        <a href="/visualization" class="btn">Visualization</a>
+        <a href="/disease" class="btn">Disease Prediction</a>
+        <a href="/doctor" class="btn">Doctor Recommendation</a>
+        <a href="/wellness" class="btn">Wellness Guidance</a>
+        <a href="/notification" class="btn">Health Alerts</a>
+        <a href="/chatbot" class="btn">Chatbot</a>
+        <a href="/translator" class="btn">Translator</a>
+        <a href="/export_pdf" class="btn">Export PDF</a>
+      </div>
+    {% endif %}
+    <a href="/upload" class="btn">Upload Another Report</a>
+  </div>
+</body>
+</html>
