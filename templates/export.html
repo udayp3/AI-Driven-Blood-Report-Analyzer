@@ -3,62 +3,93 @@
 <head>
   <meta charset="UTF-8">
   <title>Export PDF</title>
+
   <style>
     body {
-      font-family: Arial, sans-serif;
-      background-color: #f7f9fc;
-      padding: 40px;
       margin: 0;
-      color: #222;
-    }
-    .container {
-      max-width: 500px;
-      margin: 50px auto 0 auto;
-      background: #fff;
-      border-radius: 13px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
-      padding: 40px 32px 34px 32px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 22px;
-      text-align: center;
-    }
-    h2 {
-      color: #b30000;
-      margin-top: 0;
-      margin-bottom: 12px;
-    }
-    .btn {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 12px 28px;
-      background: #b30000;
+      padding: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
       color: #fff;
-      border: none;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 1.11em;
-      box-shadow: 0 2px 7px rgba(0,0,0,0.06);
-      transition: background 0.2s;
-      cursor: pointer;
+      background: #000;
+      overflow-x: hidden;
+    }
+
+    .bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: -2;
+      filter: brightness(0.75);
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.25);
+      backdrop-filter: blur(2px);
+      z-index: -1;
+    }
+
+    h2 {
       text-align: center;
+      color: #ffdddd;
+      font-size: 2.3rem;
+      margin-top: 40px;
+      text-shadow: 0 3px 12px rgba(0,0,0,0.6);
     }
-    .btn:hover {
-      background: #800000;
+
+    .container {
+      background: rgba(255,255,255,0.10);
+      border-radius: 18px;
+      max-width: 550px;
+      width: 90%;
+      margin: 35px auto;
+      padding: 40px 34px;
+      text-align: center;
+      backdrop-filter: blur(12px);
     }
-    @media (max-width: 600px) {
-      .container { padding: 16px; }
-      .btn { width: 98%; }
+
+    .btn {
+      display: block;
+      margin: 15px auto;
+      width: fit-content;
+      padding: 12px 26px;
+      background: linear-gradient(135deg, #d10000, #7a0000);
+      border-radius: 10px;
+      color: #fff;
+      font-weight: bold;
+      text-decoration: none;
     }
   </style>
 </head>
+
 <body>
-  <div class="container">
-    <h2>Your report was exported successfully!</h2>
-    <a href="{{ export_pdf }}" class="btn">Download PDF</a>
-    <a href="/result" class="btn">Back to Analysis</a>
-  </div>
+
+<video autoplay muted loop playsinline class="bg-video">
+  <source src="/static/Blood_video.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<h2>Your report was exported successfully!</h2>
+
+<div class="container">
+
+  {% if export_pdf %}
+      <a href="{{ export_pdf }}" class="btn">Download PDF</a>
+  {% else %}
+      <p style="color:#ffcccc">Cannot generate PDF. Please analyze a report first.</p>
+  {% endif %}
+
+  <a href="/result" class="btn">Back to Analysis</a>
+
+</div>
+
 </body>
 </html>
